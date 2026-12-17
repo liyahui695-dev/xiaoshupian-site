@@ -1,67 +1,105 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>去叭番茄小薯片 · 个人主页</title>
-<meta name="description" content="去叭番茄小薯片的小说与日常：医保、天债、小福女，后半生小故事，今日份猫猫。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>小宝的小天地</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#fdf6ec;color:#3d2c1e;line-height:1.7}
-  .wrap{max-width:760px;margin:0 auto;padding:48px 20px 64px}
-  header{text-align:center;padding:40px 0 32px}
-  .avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#e8833a,#c94f2e);color:#fff;font-size:40px;line-height:96px;margin:0 auto 16px;box-shadow:0 6px 20px rgba(201,79,46,.35)}
-  h1{font-size:32px;letter-spacing:2px}
-  .tag{color:#8a6d4f;margin-top:8px;font-size:15px}
-  section{margin-top:36px}
-  h2{font-size:20px;border-left:4px solid #e8833a;padding-left:10px;margin-bottom:16px}
-  .card{background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(61,44,30,.07)}
-  .card h3{font-size:18px;margin-bottom:6px}
-  .card p{color:#6b5744;font-size:15px}
-  .badge{display:inline-block;background:#fbe8d3;color:#b45a1b;font-size:12px;border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:2px}
-  footer{text-align:center;color:#a68b6b;font-size:13px;margin-top:48px}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #fff7f0; color: #4a3728; min-height: 100vh; }
+  .gate { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+  .gate .emoji { font-size: 56px; margin-bottom: 12px; }
+  .gate h1 { font-size: 28px; margin-bottom: 8px; }
+  .gate p { color: #9a7b63; margin-bottom: 24px; font-size: 15px; }
+  .gate input { width: 100%; max-width: 320px; padding: 14px 16px; font-size: 17px; border: 2px solid #f0d9c4; border-radius: 14px; text-align: center; outline: none; background: #fff; }
+  .gate input:focus { border-color: #f2a65a; }
+  .gate button { margin-top: 14px; width: 100%; max-width: 320px; padding: 14px; font-size: 17px; border: none; border-radius: 14px; background: #f2a65a; color: #fff; cursor: pointer; }
+  .gate button:disabled { opacity: .6; }
+  .err { color: #d9534f; margin-top: 12px; font-size: 14px; min-height: 20px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; display: none; }
+  .wrap h1 { text-align: center; font-size: 30px; margin: 12px 0 4px; }
+  .wrap .sub { text-align: center; color: #9a7b63; margin-bottom: 24px; }
+  .wrap h2 { font-size: 20px; margin: 28px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; aspect-ratio: 1; display: block; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .videos video { width: 100%; border-radius: 14px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
+  .lock { display: block; margin: 36px auto 0; padding: 10px 28px; border: 2px solid #f0d9c4; background: #fff; border-radius: 999px; color: #9a7b63; font-size: 15px; cursor: pointer; }
+  .loading { text-align: center; color: #9a7b63; padding: 20px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="avatar">薯</div>
-    <h1>去叭番茄小薯片</h1>
-    <p class="tag">写小说，讲故事，过日子。</p>
-  </header>
-
-  <section>
-    <h2>📚 小说作品</h2>
-    <div class="card">
-      <h3>《全民觉醒，我觉醒的是医保》<span class="badge">番茄小说</span></h3>
-      <p>都市高武 × 全民觉醒。别人觉醒天赋打怪升级，顾不亏觉醒的是医保——挨打能报销，参保收保费。600 章完本，参保人数一路涨到 1.88 万亿。「能。先交保费。」</p>
-    </div>
-    <div class="card">
-      <h3>《天债：我在修仙界替天收账》<span class="badge">起点中文网 · 连载中</span></h3>
-      <p>现代催收员许平账穿到修仙界，成了替天道收账的人。死人账、国运账、假账局——每一笔账，都得算清。每日更新，边写边发。</p>
-    </div>
-    <div class="card">
-      <h3>《大海里捞出个小福女》<span class="badge">海洋奇幻 · 治愈</span></h3>
-      <p>台风夜，渔民林海从海里救起能听懂海洋生灵的小福女珠珠。靠她指引丰收还债、购置新船，渔村的日子一点点好起来。</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>🍵 日常更新</h2>
-    <div class="card">
-      <h3>后半生小故事<span class="badge">今日头条</span></h3>
-      <p>讲普通人后半生的小故事：退休、儿女、老房子，还有那些没说出口的话。每天一篇，配两条微头条。</p>
-    </div>
-    <div class="card">
-      <h3>今日份猫猫<span class="badge">抖音</span></h3>
-      <p>每天两条猫咪名场面，治愈打工人的疲惫。无水印、纯净画面，放心看。</p>
-    </div>
-  </section>
-
-  <footer>
-    <p>xiaoshupian.loc.cc · 去叭番茄小薯片</p>
-    <p>故事慢慢写，日子慢慢过。</p>
-  </footer>
+<div class="gate" id="gate">
+  <div class="emoji">🧸</div>
+  <h1>小宝的小天地</h1>
+  <p>输入密码，看小宝的照片和视频</p>
+  <input type="password" id="pwd" placeholder="请输入密码" autocomplete="current-password">
+  <button id="btn">进入</button>
+  <div class="err" id="err"></div>
 </div>
+<div class="wrap" id="wrap">
+  <h1>🧸 小宝的小天地</h1>
+  <p class="sub">记录小宝一点点长大</p>
+  <div class="loading" id="loading">正在打开…</div>
+  <h2 id="ph" style="display:none">📷 照片</h2>
+  <div class="grid" id="photos"></div>
+  <h2 id="vh" style="display:none">🎬 视频</h2>
+  <div class="videos" id="videos"></div>
+  <button class="lock" onclick="location.reload()">🔒 锁定</button>
+</div>
+<script>
+const MANIFEST = {"salt":"RD8QG9Vvc4muhlM/X/UK6Q==","iterations":600000,"files":[{"name":"photo1.b64","type":"image/jpeg","kind":"photo","iv":"LNcY9992WNBIpTTz"},{"name":"photo2.b64","type":"image/jpeg","kind":"photo","iv":"rrsq56DaSmrvLLnC"},{"name":"photo3.b64","type":"image/jpeg","kind":"photo","iv":"4sUVyTSLbCUuxevC"},{"name":"photo4.b64","type":"image/jpeg","kind":"photo","iv":"G01ekSkpvReE9p4E"},{"name":"photo5.b64","type":"image/jpeg","kind":"photo","iv":"VrasEAd8wD17Dlnv"},{"name":"photo6.b64","type":"image/jpeg","kind":"photo","iv":"TERjs6MzDM6h/6uH"},{"name":"video1.b64","type":"video/mp4","kind":"video","iv":"ua0hPZR4DQ7C9adP"},{"name":"video2.b64","type":"video/mp4","kind":"video","iv":"VrBN2gCZyPoN1m4t"},{"name":"video3.b64","type":"video/mp4","kind":"video","iv":"94YvHTTbsBGKqvMv"},{"name":"video4.b64","type":"video/mp4","kind":"video","iv":"HwgXcnT7nq8OpI0g"}]};
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+async function unlock() {
+  const pwd = document.getElementById('pwd').value.trim();
+  const err = document.getElementById('err');
+  const btn = document.getElementById('btn');
+  if (!pwd) { err.textContent = '先输入密码'; return; }
+  btn.disabled = true; btn.textContent = '验证中…'; err.textContent = '';
+  try {
+    const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pwd), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64ToBytes(MANIFEST.salt), iterations: MANIFEST.iterations, hash: 'SHA-256' },
+      baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    // verify with first file
+    const first = MANIFEST.files[0];
+    const firstEnc = b64ToBytes((await (await fetch('assets/' + first.name)).text()).trim());
+    const firstPlain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(first.iv) }, key, firstEnc);
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('wrap').style.display = 'block';
+    const addItem = (f, plain) => {
+      const url = URL.createObjectURL(new Blob([plain], { type: f.type }));
+      if (f.kind === 'photo') {
+        document.getElementById('ph').style.display = 'block';
+        const img = document.createElement('img'); img.src = url; img.alt = '小宝的照片';
+        document.getElementById('photos').appendChild(img);
+      } else {
+        document.getElementById('vh').style.display = 'block';
+        const v = document.createElement('video');
+        v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+        document.getElementById('videos').appendChild(v);
+      }
+    };
+    addItem(first, firstPlain);
+    for (const f of MANIFEST.files.slice(1)) {
+      const enc = b64ToBytes((await (await fetch('assets/' + f.name)).text()).trim());
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(f.iv) }, key, enc);
+      addItem(f, plain);
+    }
+    document.getElementById('loading').style.display = 'none';
+  } catch (e) {
+    err.textContent = '密码不对，再试试';
+    btn.disabled = false; btn.textContent = '进入';
+  }
+}
+document.getElementById('btn').addEventListener('click', unlock);
+document.getElementById('pwd').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+</script>
 </body>
 </html>
