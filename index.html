@@ -8,6 +8,11 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #fff7f0; color: #4a3728; min-height: 100vh; }
+  #bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; transition: background 1s; }
+  #bg .float { position: absolute; border-radius: 50%; opacity: .35; animation: drift linear infinite; }
+  @keyframes drift { from { transform: translateY(20px); } to { transform: translateY(-40px); } }
+  .gate, .wrap { position: relative; z-index: 1; }
+  .card { background: rgba(255,255,255,.82); backdrop-filter: blur(8px); border-radius: 24px; padding: 36px 28px 28px; box-shadow: 0 12px 40px rgba(120,80,40,.18); display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 380px; }
   .gate { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
   .gate .emoji { font-size: 56px; margin-bottom: 12px; }
   .gate h1 { font-size: 28px; margin-bottom: 8px; }
@@ -30,13 +35,16 @@
 </style>
 </head>
 <body>
+<div id="bg"></div>
 <div class="gate" id="gate">
+  <div class="card">
   <div class="emoji">🧸</div>
   <h1>小宝的小天地</h1>
   <p>输入密码，看小宝的照片和视频</p>
   <input type="password" id="pwd" placeholder="请输入密码" autocomplete="current-password">
   <button id="btn">进入</button>
   <div class="err" id="err"></div>
+  </div>
 </div>
 <div class="wrap" id="wrap">
   <h1>🧸 小宝的小天地</h1>
@@ -72,6 +80,7 @@ async function unlock() {
     const firstEnc = b64ToBytes((await (await fetch('assets/' + first.name)).text()).trim());
     const firstPlain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(first.iv) }, key, firstEnc);
     document.getElementById('gate').style.display = 'none';
+    document.getElementById('bg').style.opacity = '.45';
     document.getElementById('wrap').style.display = 'block';
     const addItem = (f, plain) => {
       const url = URL.createObjectURL(new Blob([plain], { type: f.type }));
@@ -98,6 +107,33 @@ async function unlock() {
     btn.disabled = false; btn.textContent = '进入';
   }
 }
+// random background theme each visit
+(function() {
+  const themes = [
+    'linear-gradient(160deg,#ffe9d6,#ffd1dc 55%,#cde7ff)',
+    'linear-gradient(160deg,#d8f3dc,#fefae0 55%,#ffe5d9)',
+    'linear-gradient(160deg,#e0c3fc,#fde2e4 55%,#fff1d6)',
+    'linear-gradient(160deg,#caf0f8,#e0fbfc 55%,#ffe8d6)',
+    'linear-gradient(160deg,#fff3b0,#ffd6a5 55%,#ffc8dd)',
+    'linear-gradient(160deg,#dbe7ff,#f3e8ff 55%,#ffe9ec)'
+  ];
+  const bg = document.getElementById('bg');
+  bg.style.background = themes[Math.floor(Math.random() * themes.length)];
+  const colors = ['#ffffff','#ffd1dc','#ffe5b4','#bde0fe','#caffbf','#ffc8dd'];
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('div');
+    d.className = 'float';
+    const size = 14 + Math.random() * 90;
+    d.style.width = d.style.height = size + 'px';
+    d.style.left = Math.random() * 100 + '%';
+    d.style.top = Math.random() * 100 + '%';
+    d.style.background = colors[Math.floor(Math.random() * colors.length)];
+    d.style.animationDuration = (5 + Math.random() * 8) + 's';
+    d.style.animationDirection = Math.random() > .5 ? 'alternate' : 'alternate-reverse';
+    bg.appendChild(d);
+  }
+  document.getElementById('pwd').focus();
+})();
 document.getElementById('btn').addEventListener('click', unlock);
 document.getElementById('pwd').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
 </script>
