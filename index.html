@@ -37,6 +37,15 @@
   .upload .note { color: #9a7b63; font-size: 13px; margin-top: 10px; line-height: 1.6; }
   .upload .previews { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
   .upload .previews img, .upload .previews video { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; }
+  .hero { text-align: center; background: rgba(255,255,255,.8); border-radius: 24px; padding: 28px 20px 22px; box-shadow: 0 8px 30px rgba(120,80,40,.12); margin-bottom: 18px; }
+  .hero .emoji { font-size: 52px; }
+  .tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+  .tabs button { padding: 10px 22px; border: 2px solid #f0d9c4; background: rgba(255,255,255,.85); border-radius: 999px; font-size: 15px; color: #7a5c42; cursor: pointer; }
+  .tabs button.active { background: #f2a65a; border-color: #f2a65a; color: #fff; }
+  .grid img { cursor: zoom-in; }
+  #lightbox { display: none; position: fixed; inset: 0; background: rgba(30,20,12,.92); z-index: 10; align-items: center; justify-content: center; padding: 16px; }
+  #lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+  .footer { text-align: center; color: #b08d6d; font-size: 13px; margin-top: 36px; }
   #packBtn { display: none; margin: 14px auto 0; padding: 12px 30px; border: none; background: #7fb069; color: #fff; border-radius: 999px; font-size: 16px; cursor: pointer; }
 </style>
 </head>
@@ -53,22 +62,32 @@
   </div>
 </div>
 <div class="wrap" id="wrap">
-  <h1>🧸 小宝的小天地</h1>
-  <p class="sub">记录小宝一点点长大</p>
-  <div class="upload">
-    <label for="fileInput">➕ 上传照片 / 视频</label>
-    <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display:none">
-    <div class="previews" id="previews"></div>
-    <button id="packBtn">加密生成更新包</button>
-    <p class="note">选好照片视频后点「加密生成更新包」，会下载一个更新包文件，<br>把这个文件发给 Pepper，就能更新到网页上。</p>
+  <div class="hero">
+    <div class="emoji">🧸</div>
+    <h1>小宝的小天地</h1>
+    <p class="sub">记录小宝一点点长大 · 家人专属</p>
+  </div>
+  <div class="tabs">
+    <button class="active" data-tab="photosTab">📷 照片</button>
+    <button data-tab="videosTab">🎬 视频</button>
+    <button data-tab="uploadTab">➕ 上传</button>
   </div>
   <div class="loading" id="loading">正在打开…</div>
-  <h2 id="ph" style="display:none">📷 照片</h2>
-  <div class="grid" id="photos"></div>
-  <h2 id="vh" style="display:none">🎬 视频</h2>
-  <div class="videos" id="videos"></div>
+  <div id="photosTab"><div class="grid" id="photos"></div></div>
+  <div id="videosTab" style="display:none"><div class="videos" id="videos"></div></div>
+  <div id="uploadTab" style="display:none">
+    <div class="upload">
+      <label for="fileInput">➕ 上传照片 / 视频</label>
+      <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display:none">
+      <div class="previews" id="previews"></div>
+      <button id="packBtn">加密生成更新包</button>
+      <p class="note">选好照片视频后点「加密生成更新包」，会下载一个更新包文件，<br>把这个文件发给 Pepper，就能更新到网页上。</p>
+    </div>
+  </div>
   <button class="lock" onclick="location.reload()">🔒 锁定</button>
+  <p class="footer">小宝的小天地 · 只给家人看</p>
 </div>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lightboxImg" alt="小宝的照片"></div>
 <script>
 const MANIFEST = {"salt":"RD8QG9Vvc4muhlM/X/UK6Q==","iterations":600000,"files":[{"name":"photo1.b64","type":"image/jpeg","kind":"photo","iv":"LNcY9992WNBIpTTz"},{"name":"photo2.b64","type":"image/jpeg","kind":"photo","iv":"rrsq56DaSmrvLLnC"},{"name":"photo3.b64","type":"image/jpeg","kind":"photo","iv":"4sUVyTSLbCUuxevC"},{"name":"photo4.b64","type":"image/jpeg","kind":"photo","iv":"G01ekSkpvReE9p4E"},{"name":"photo5.b64","type":"image/jpeg","kind":"photo","iv":"VrasEAd8wD17Dlnv"},{"name":"photo6.b64","type":"image/jpeg","kind":"photo","iv":"TERjs6MzDM6h/6uH"},{"name":"video1.b64","type":"video/mp4","kind":"video","iv":"ua0hPZR4DQ7C9adP"},{"name":"video2.b64","type":"video/mp4","kind":"video","iv":"VrBN2gCZyPoN1m4t"},{"name":"video3.b64","type":"video/mp4","kind":"video","iv":"94YvHTTbsBGKqvMv"},{"name":"video4.b64","type":"video/mp4","kind":"video","iv":"HwgXcnT7nq8OpI0g"}]};
 function b64ToBytes(b64) {
@@ -99,11 +118,9 @@ async function unlock() {
     const addItem = (f, plain) => {
       const url = URL.createObjectURL(new Blob([plain], { type: f.type }));
       if (f.kind === 'photo') {
-        document.getElementById('ph').style.display = 'block';
-        const img = document.createElement('img'); img.src = url; img.alt = '小宝的照片';
+        const img = document.createElement('img'); img.src = url; img.alt = '小宝的照片'; img.onclick = () => { document.getElementById('lightboxImg').src = url; document.getElementById('lightbox').style.display = 'flex'; };
         document.getElementById('photos').appendChild(img);
       } else {
-        document.getElementById('vh').style.display = 'block';
         const v = document.createElement('video');
         v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
         document.getElementById('videos').appendChild(v);
@@ -148,6 +165,12 @@ async function unlock() {
   }
   document.getElementById('pwd').focus();
 })();
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  for (const id of ['photosTab','videosTab','uploadTab'])
+    document.getElementById(id).style.display = id === b.dataset.tab ? 'block' : 'none';
+}));
 let selectedFiles = [];
 document.getElementById('fileInput').addEventListener('change', e => {
   selectedFiles = Array.from(e.target.files);
