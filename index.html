@@ -32,6 +32,12 @@
   .videos video { width: 100%; border-radius: 14px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
   .lock { display: block; margin: 36px auto 0; padding: 10px 28px; border: 2px solid #f0d9c4; background: #fff; border-radius: 999px; color: #9a7b63; font-size: 15px; cursor: pointer; }
   .loading { text-align: center; color: #9a7b63; padding: 20px; }
+  .upload { background: rgba(255,255,255,.85); border: 2px dashed #f0c9a0; border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 8px; }
+  .upload label { display: inline-block; padding: 12px 30px; background: #f2a65a; color: #fff; border-radius: 999px; font-size: 16px; cursor: pointer; }
+  .upload .note { color: #9a7b63; font-size: 13px; margin-top: 10px; line-height: 1.6; }
+  .upload .previews { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .upload .previews img, .upload .previews video { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; }
+  #packBtn { display: none; margin: 14px auto 0; padding: 12px 30px; border: none; background: #7fb069; color: #fff; border-radius: 999px; font-size: 16px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -49,6 +55,13 @@
 <div class="wrap" id="wrap">
   <h1>🧸 小宝的小天地</h1>
   <p class="sub">记录小宝一点点长大</p>
+  <div class="upload">
+    <label for="fileInput">➕ 上传照片 / 视频</label>
+    <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display:none">
+    <div class="previews" id="previews"></div>
+    <button id="packBtn">加密生成更新包</button>
+    <p class="note">选好照片视频后点「加密生成更新包」，会下载一个更新包文件，<br>把这个文件发给 Pepper，就能更新到网页上。</p>
+  </div>
   <div class="loading" id="loading">正在打开…</div>
   <h2 id="ph" style="display:none">📷 照片</h2>
   <div class="grid" id="photos"></div>
@@ -74,7 +87,8 @@ async function unlock() {
     const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pwd), 'PBKDF2', false, ['deriveKey']);
     const key = await crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: b64ToBytes(MANIFEST.salt), iterations: MANIFEST.iterations, hash: 'SHA-256' },
-      baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt', 'encrypt']);
+    window.SITE_KEY = key;
     // verify with first file
     const first = MANIFEST.files[0];
     const firstEnc = b64ToBytes((await (await fetch('assets/' + first.name)).text()).trim());
@@ -134,6 +148,46 @@ async function unlock() {
   }
   document.getElementById('pwd').focus();
 })();
+let selectedFiles = [];
+document.getElementById('fileInput').addEventListener('change', e => {
+  selectedFiles = Array.from(e.target.files);
+  const box = document.getElementById('previews');
+  box.innerHTML = '';
+  for (const f of selectedFiles) {
+    const url = URL.createObjectURL(f);
+    const el = document.createElement(f.type.startsWith('video') ? 'video' : 'img');
+    el.src = url; if (el.tagName === 'VIDEO') el.muted = true;
+    box.appendChild(el);
+  }
+  document.getElementById('packBtn').style.display = selectedFiles.length ? 'block' : 'none';
+});
+function bytesToB64(bytes) {
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+document.getElementById('packBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('packBtn');
+  btn.disabled = true; btn.textContent = '加密中…';
+  try {
+    const out = { files: [] };
+    for (const f of selectedFiles) {
+      const plain = new Uint8Array(await f.arrayBuffer());
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const enc = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, window.SITE_KEY, plain));
+      const kind = f.type.startsWith('video') ? 'video' : 'photo';
+      out.files.push({ name: kind + '-' + Date.now() + '-' + Math.floor(Math.random()*1e6) + '.b64',
+        type: f.type, kind, iv: bytesToB64(iv), data: bytesToB64(enc) });
+    }
+    const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = '小宝更新包.json'; a.click();
+    btn.textContent = '已生成，把更新包发给 Pepper';
+  } catch (e) {
+    btn.textContent = '生成失败，再试试'; btn.disabled = false;
+  }
+});
 document.getElementById('btn').addEventListener('click', unlock);
 document.getElementById('pwd').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
 </script>
